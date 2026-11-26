@@ -49,7 +49,9 @@ def main2():
         print("getmember: {}".format(x))
     print("c.__init__ getmembers: {}".format(dir(c.__init__)))
 
-    print("__class__.__name__ is: {}".format(c.__class__.__name__))  # Counter
+    print(
+        "__class__.__name__ is: {}".format(c.__class__.__name__)
+    )  # Counter
     s = "hello"
     print(s.__class__.__name__)  # str
     print(Counter.__module__)  # __main__

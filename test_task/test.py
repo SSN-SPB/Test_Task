@@ -32,7 +32,10 @@ def compute_bleu(reference, prediction, weights=(0.25, 0.25, 0.25, 0.25)):
 
     smoothing = SmoothingFunction().method1
     return sentence_bleu(
-        ref_tokens, pred_tokens, weights=weights, smoothing_function=smoothing
+        ref_tokens,
+        pred_tokens,
+        weights=weights,
+        smoothing_function=smoothing,
     )
 
 

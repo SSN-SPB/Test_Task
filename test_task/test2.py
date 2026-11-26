@@ -1,4 +1,7 @@
-from substring_package import substring_by_index, substring_by_index_start_stop
+from substring_package import (
+    substring_by_index,
+    substring_by_index_start_stop,
+)
 
 
 def main():

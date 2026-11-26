@@ -16,7 +16,10 @@ completion = client.chat.completions.create(
     model=model,
     # messages
     messages=[
-        {"role": "user", "content": "Please provide explanation for asteroids"}
+        {
+            "role": "user",
+            "content": "Please provide explanation for asteroids",
+        }
     ],
     # model parameters
     max_tokens=None,
