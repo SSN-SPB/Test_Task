@@ -2,6 +2,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from logger.logger import Logger
 
 import pytest
 import requests
@@ -57,3 +58,7 @@ def flask_server():
         except subprocess.TimeoutExpired:
             process.kill()
             process.wait()
+
+@pytest.fixture(scope="session")
+def logger():
+    return Logger()
