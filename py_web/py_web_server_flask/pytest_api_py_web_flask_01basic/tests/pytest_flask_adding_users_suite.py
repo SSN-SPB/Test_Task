@@ -25,7 +25,7 @@ class TestClassAddingUsersPage:
         )
         assert checked_value
 
-    def test_adding_user_enlarge_list_of_users(self):
+    def test_adding_user_enlarge_list_of_users(self, test_logger):
         """Test checks the number of users after adding new user"""
         _, initial_list = get_page_data(USER_PAGE_ENDPOINT)
         initial_list_length = len(initial_list)
@@ -37,5 +37,6 @@ class TestClassAddingUsersPage:
             last_name="test_users_list_" + NEW_USER["last_name"],
         )
         _, modified_list = get_page_data(USER_PAGE_ENDPOINT)
+        test_logger.debug(modified_list)
         modified_list_length = len(modified_list)
         assert initial_list_length + 1 == modified_list_length
