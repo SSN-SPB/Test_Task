@@ -59,6 +59,8 @@ def flask_server():
             process.kill()
             process.wait()
 
+
 @pytest.fixture(scope="session")
-def logger():
-    return Logger()
+def test_logger():
+    logger = Logger()
+    return logger

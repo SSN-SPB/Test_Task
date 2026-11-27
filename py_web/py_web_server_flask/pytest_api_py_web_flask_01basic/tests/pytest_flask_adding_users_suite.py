@@ -9,7 +9,7 @@ from ..resource_dir.users_data import NEW_USER
 @pytest.mark.adding_users
 class TestClassAddingUsersPage:
 
-    def test_adding_user_code_is_201(self):
+    def test_adding_user_code_is_201(self, test_logger):
         """Test checks the response code of adding new user"""
         response_code, _ = adding_user(
             endpoint=USER_PAGE_ENDPOINT,
@@ -19,7 +19,7 @@ class TestClassAddingUsersPage:
             last_name="test_201_" + NEW_USER["last_name"],
         )
         checked_value = response_code == 201
-        print("The response code = 201 is: {}".format(checked_value))
+        test_logger.debug("The response code = 201 is: {}".format(checked_value))
         assert checked_value
 
     def test_adding_user_enlarge_list_of_users(self):
