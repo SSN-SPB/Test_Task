@@ -1,6 +1,7 @@
 import pytest
-from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.resource_dir.resourse_data import \
-    USER_PAGE_ENDPOINT
+from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.resource_dir.resourse_data import (
+    USER_PAGE_ENDPOINT,
+)
 
 from ..resource_dir.requests import adding_user, get_page_data
 from ..resource_dir.users_data import NEW_USER
@@ -19,7 +20,9 @@ class TestClassAddingUsersPage:
             last_name="test_201_" + NEW_USER["last_name"],
         )
         checked_value = response_code == 201
-        test_logger.debug("The response code = 201 is: {}".format(checked_value))
+        test_logger.info(
+            "The debug check response code = 201 is: {}".format(checked_value)
+        )
         assert checked_value
 
     def test_adding_user_enlarge_list_of_users(self):

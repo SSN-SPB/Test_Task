@@ -62,5 +62,5 @@ def flask_server():
 
 @pytest.fixture(scope="session")
 def test_logger():
-    logger = Logger()
+    logger = Logger(name="Flask API Tests")
     return logger

@@ -11,10 +11,10 @@ run command:
 ```
 pytest
 or with logging
-pytest --log-cli-level=INFO
-pytest --log-cli-level=DEBUG
-pytest --log-cli-level=WARNING
-pytest --log-cli-level=ERROR
+pytest --log-cli-level=DEBUG 
+pytest --log-cli-level=INFO     # hides DEBUG
+pytest --log-cli-level=WARNING  # hides DEBUG, INFO
+pytest --log-cli-level=ERROR    # hides DEBUG, INFO, WARNING
 ```
 in the root directory
 
