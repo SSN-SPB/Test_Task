@@ -1,6 +1,7 @@
 import pytest
-from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.resource_dir.resourse_data import \
-    USER_PAGE_ENDPOINT
+from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.resource_dir.resourse_data import (
+    USER_PAGE_ENDPOINT,
+)
 
 from ..resource_dir.requests import adding_user, get_page_data
 from ..resource_dir.users_data import NEW_USER
@@ -9,7 +10,7 @@ from ..resource_dir.users_data import NEW_USER
 @pytest.mark.adding_users
 class TestClassAddingUsersPage:
 
-    def test_adding_user_code_is_201(self):
+    def test_adding_user_code_is_201(self, test_logger):
         """Test checks the response code of adding new user"""
         response_code, _ = adding_user(
             endpoint=USER_PAGE_ENDPOINT,
@@ -19,10 +20,12 @@ class TestClassAddingUsersPage:
             last_name="test_201_" + NEW_USER["last_name"],
         )
         checked_value = response_code == 201
-        print("The response code = 201 is: {}".format(checked_value))
+        test_logger.info(
+            "The debug check response code = 201 is: {}".format(checked_value)
+        )
         assert checked_value
 
-    def test_adding_user_enlarge_list_of_users(self):
+    def test_adding_user_enlarge_list_of_users(self, test_logger):
         """Test checks the number of users after adding new user"""
         _, initial_list = get_page_data(USER_PAGE_ENDPOINT)
         initial_list_length = len(initial_list)
@@ -34,5 +37,6 @@ class TestClassAddingUsersPage:
             last_name="test_users_list_" + NEW_USER["last_name"],
         )
         _, modified_list = get_page_data(USER_PAGE_ENDPOINT)
+        test_logger.debug(modified_list)
         modified_list_length = len(modified_list)
         assert initial_list_length + 1 == modified_list_length

@@ -8,7 +8,14 @@ See ..\py_web_flask_01basic\Readme.md
 
 # Start tests
 run command: 
-```pytest```
+```
+pytest
+or with logging
+pytest --log-cli-level=DEBUG 
+pytest --log-cli-level=INFO     # hides DEBUG
+pytest --log-cli-level=WARNING  # hides DEBUG, INFO
+pytest --log-cli-level=ERROR    # hides DEBUG, INFO, WARNING
+```
 in the root directory
 
 # Covered endpoints

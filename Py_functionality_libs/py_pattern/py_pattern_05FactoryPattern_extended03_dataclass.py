@@ -45,7 +45,6 @@ def defineShip():
     print(ship_one.get_speed())
     ship_two = factory.define_ship_type("river")
     print(ship_two.get_speed())
-    ship_three = factory.define_ship_type("lake")
 
 
 if __name__ == "__main__":

@@ -5,7 +5,9 @@ class Counter:
 
     @classmethod
     def class_method(cls):
-        return f"Class Method from {cls.__name__}"  # Class Method from Counter
+        return (
+            f"Class Method from {cls.__name__}"  # Class Method from Counter
+        )
 
 
 def main():
