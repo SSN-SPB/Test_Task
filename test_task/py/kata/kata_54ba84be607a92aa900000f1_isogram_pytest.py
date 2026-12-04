@@ -41,6 +41,6 @@ RESPONSE_LIST = [
 @pytest.mark.parametrize("tested_string, boolean_result", RESPONSE_LIST)
 def test_check_isogram(tested_string, boolean_result):
     logger.info(
-        f" the result for string '{tested_string}' is {is_isogram(tested_string)}"
+        f"Result for string '{tested_string}' is {is_isogram(tested_string)}"
     )
     assert is_isogram(tested_string) is boolean_result
