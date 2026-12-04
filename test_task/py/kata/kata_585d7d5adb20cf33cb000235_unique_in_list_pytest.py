@@ -8,7 +8,12 @@ logger = logging.getLogger(__name__)
 
 
 def find_uniq(xs):
-    return [n for n in xs if xs.count(n) == 1][0]
+    return [x for x in set(xs) if xs.count(x) == 1][0]
+
+
+#     for x in set(xs):
+#         if xs.count(x) == 1:
+#             return x
 
 
 RESULT_LIST = [
