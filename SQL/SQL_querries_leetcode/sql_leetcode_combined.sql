@@ -1370,4 +1370,4 @@ SELECT CONCAT(YEAR(trans_date), '-', LPAD(MONTH(trans_date), 2, '0')) AS month,c
         WHEN state = 'approved' THEN amount
         ELSE 0
         END) AS approved_total_amount
-from Transactions group by country, MONTH(trans_date)
+from Transactions group by country, YEAR(trans_date), MONTH(trans_date)
