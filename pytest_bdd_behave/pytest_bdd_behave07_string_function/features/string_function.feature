@@ -5,4 +5,4 @@ Feature: As a User
 Scenario: Long string
     Given the tested string is "Dermatoglyphics"
     When calculating value
-    Then the result is True
+    Then the result is true
