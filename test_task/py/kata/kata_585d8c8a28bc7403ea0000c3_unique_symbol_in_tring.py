@@ -11,10 +11,10 @@ symbols matters. E.g. string that contains only spaces is like empty string.
 It’s guaranteed that array contains more than 2 strings.
 """
 
-# tested_list =  ['a', 'r', 'r', 'r']
-tested_list = ["Aa", "aaa", "aaaaa", "BbBb", "Aaaa", "AaAaAa", "a"]
-# expected_value = 'a'
-expected_value = "BbBb"
+tested_list =  ['a', 'r', 'r', 'r']
+# tested_list = ["Aa", "aaa", "aaaaa", "BbBb", "Aaaa", "AaAaAa", "a"]
+expected_value = 'a'
+# expected_value = "BbBb"
 
 
 def find_uniq(arr):
@@ -25,7 +25,7 @@ def find_uniq(arr):
     reference = sorted(b if c == b else a)
 
     for x in arr:
-        if sorted(list(set(x.lower().strip()))) != reference:
+        if sorted(set(x.lower().strip())) != reference:
             return x
 
 
