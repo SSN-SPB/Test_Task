@@ -15,6 +15,3 @@ def find_uniq(arr):
     for x in arr:
         if sorted(set(x.lower().strip())) != reference:
             return x
-
-
-print(repr(find_uniq(["Aa", "aaa", "aaaaa", "BbBb", "Aaaa", "AaAaAa", "a"])))

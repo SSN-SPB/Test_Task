@@ -8,6 +8,7 @@ from pytest_bdd_behave.pytest_bdd_behave07_string_function.string_function impor
 
 @given("the list of strings {a}")
 def step_given_tested_list(context, a):
+    print(f"The input data is {a}")
     context.a = ast.literal_eval(a)
 
 
