@@ -104,10 +104,10 @@ python -m pip install pytest-xdist
 
 #### Run in parallel
 ```bash
-pytest -n 2	Run using 2 worker processes
-pytest -n 4	Run using 4 worker processes
-pytest -n auto	Choose worker count automatically
-pytest -n 0	Explicitly disable xdist
+pytest -n 2	      # Run using 2 worker processes
+pytest -n 4	      # Run using 4 worker processes
+pytest -n auto	  # Choose worker count automatically
+pytest -n 0	      # Explicitly disable xdist
 ```
 
 ####Measure Powershell
