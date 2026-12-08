@@ -2,9 +2,9 @@
 import pytest
 
 CHECKING_LIST = [
-    ([ 'Aa', 'aaa', 'aaaaa', 'BbBb', 'Aaaa', 'AaAaAa', 'a' ], 'BbBb'),
-    ([ 'silvia', 'vasili', 'victor' ], 'victor'),
-    (['a', 'r', 'r', 'r'], 'a')
+    (["Aa", "aaa", "aaaaa", "BbBb", "Aaaa", "AaAaAa", "a"], "BbBb"),
+    (["silvia", "vasili", "victor"], "victor"),
+    (["a", "r", "r", "r"], "a"),
 ]
 
 

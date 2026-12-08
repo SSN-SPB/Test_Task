@@ -11,9 +11,9 @@ symbols matters. E.g. string that contains only spaces is like empty string.
 It’s guaranteed that array contains more than 2 strings.
 """
 
-tested_list =  ['a', 'r', 'r', 'r']
+tested_list = ["a", "r", "r", "r"]
 # tested_list = ["Aa", "aaa", "aaaaa", "BbBb", "Aaaa", "AaAaAa", "a"]
-expected_value = 'a'
+expected_value = "a"
 # expected_value = "BbBb"
 
 
