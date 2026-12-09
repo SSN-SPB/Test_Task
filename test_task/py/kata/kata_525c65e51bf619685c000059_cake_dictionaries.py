@@ -28,13 +28,12 @@ def cakes(recipe, available):
     return result
 
 
+# best imho return min(available.get(k, 0)/recipe[k] for k in recipe)
+
+
 def main():
     print(cakes(recipe1, available1))
-    # assert solution(4) == 3
-    # assert solution(3) == 0
-    # assert solution(-3) == 0
-    # assert solution(20) == 78
-    # assert solution(0) == 0
+    assert cakes(recipe1, available1) == 11
 
 
 if __name__ == "__main__":
