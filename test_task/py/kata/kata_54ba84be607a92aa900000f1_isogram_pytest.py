@@ -17,8 +17,9 @@ Example: (Input --> Output)
 "moOse" --> false (ignore letter case)
 """
 
-import pytest
 import logging
+
+import pytest
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s\t%(message)s")
 logger = logging.getLogger(__name__)
