@@ -2,10 +2,11 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from logger.logger import Logger
 
 import pytest
 import requests
+
+from logger.logger import Logger
 
 SERVER_URL = "http://127.0.0.1:5000"
 

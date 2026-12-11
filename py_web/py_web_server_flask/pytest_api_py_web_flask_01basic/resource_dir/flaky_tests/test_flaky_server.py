@@ -1,8 +1,9 @@
-import requests
-import time
 import logging
 import random
+import time
+
 import pytest
+import requests
 
 from resource_dir import resourse_data
 
