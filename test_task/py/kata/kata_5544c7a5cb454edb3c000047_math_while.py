@@ -22,3 +22,21 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# optimized version
+# def bouncing_ball(h, bounce, window):
+#     if h <= window or not 0 < bounce < 1:
+#         return -1
+#
+#     count = 1
+#
+#     while True:
+#         h *= bounce
+#
+#         if h <= window:
+#             break
+#
+#         count += 2
+#
+#     return count
