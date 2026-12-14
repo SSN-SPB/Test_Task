@@ -1,6 +1,12 @@
 # https://www.codewars.com/kata/5254ca2719453dcc0b00027d/train/python
+# passes
 
 from itertools import permutations as intertools_permutations
+
+import logging
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(message)s")
+logger = logging.getLogger(__name__)
 
 
 def permutations(s):
@@ -10,7 +16,8 @@ def permutations(s):
 
 
 def main():
-    print(permutations("aabb"))
+    print("Result for permutations('aabb')")
+    logger.info(permutations("aabb"))
     print(sorted(permutations("aabb")))
     assert sorted(permutations("aabb")) == [
         "aabb",
