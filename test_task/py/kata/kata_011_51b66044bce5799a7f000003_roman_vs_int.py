@@ -1,9 +1,15 @@
 # https://www.codewars.com/kata/51b66044bce5799a7f000003/train/python
 
+import logging
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(message)s")
+logger = logging.getLogger(__name__)
+
 
 def return_roman(n, my_dict):
     keys = [k for k, v in my_dict.items() if v < n]
     print(keys)
+    logger.info(keys)
     return keys[-1]
 
 
@@ -35,19 +41,10 @@ class RomanNumerals:
 
 
 def main():
-    print(return_roman(8, RomanNumerals.romanMap))
+    logger.info(f"Selected: {return_roman(8, RomanNumerals.romanMap)}")
 
 
 if __name__ == "__main__":
     main()
 
 
-# The best solution:
-# from more_itertools import distinct_permutations
-#
-# def permutations(s):
-#     return [''.join(x) for x in distinct_permutations(s)]
-#
-# or
-# def permutations(string):
-#     return list("".join(p) for p in set(itertools.permutations(string)))
