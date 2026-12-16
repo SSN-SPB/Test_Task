@@ -1,14 +1,10 @@
 import pytest
+from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.resource_dir.requests import (
+    deleting_user_by_id, get_page_data)
 from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.resource_dir.resourse_data import (
-    RESPONSE_MESSAGES,
-    USER_PAGE_ENDPOINT,
-)
-
-from ..resource_dir.requests import deleting_user_by_id, get_page_data
-from ..service_functions.service_funtions_api import (
-    define_userid_by_email,
-    get_random_email,
-)
+    RESPONSE_MESSAGES, USER_PAGE_ENDPOINT)
+from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.service_functions.service_funtions_api import (
+    define_userid_by_email, get_random_email)
 
 
 @pytest.mark.deleting_users
