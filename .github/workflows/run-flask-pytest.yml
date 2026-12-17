@@ -34,6 +34,12 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
+      - name: Install Playwright Browsers
+        run: python -m pip install --upgrade playwright
+
+      - name: Install Playwright Chromium
+        run: python -m playwright install chromium
+
       - name: Check DB Password
         run: |
           if [ -z "$DB_PASSWORD" ]; then

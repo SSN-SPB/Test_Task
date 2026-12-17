@@ -37,7 +37,7 @@
 
     <br>
 
-    <button type="submit">Login</button>
+    <button id="loginButton" type="submit">Login</button>
 
 </form>
 
@@ -49,13 +49,27 @@
 
 <h3>Test credentials</h3>
 
-<p>
-    <strong>Name:</strong> Admin
-</p>
+<table>
+        <style>
+        table, th, td {
+            border: 1px solid black;
+        }
+    </style>
 
-<p>
-    <strong>Password:</strong> Pass123!
-</p>
+        <thead>
+            <tr>
+                <th class="center">Name</th>
+                <th class="left">Password</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td class="center">Admin</td>
+                <td class="left">Pass123!</td>
+            </tr>
+        <tbody>
+</table>
 
 </body>
 </html>

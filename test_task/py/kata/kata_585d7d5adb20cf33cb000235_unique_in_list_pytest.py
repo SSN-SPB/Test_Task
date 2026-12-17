@@ -1,6 +1,7 @@
 # https://www.codewars.com/kata/585d7d5adb20cf33cb000235
 # run with logger use pytest option: -v --log-cli-level=INFO
 import logging
+
 import pytest
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")

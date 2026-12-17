@@ -1,10 +1,14 @@
 import pytest
+from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.resource_dir.requests import (
+    adding_user,
+    get_page_data,
+)
 from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.resource_dir.resourse_data import (
     USER_PAGE_ENDPOINT,
 )
-
-from ..resource_dir.requests import adding_user, get_page_data
-from ..resource_dir.users_data import NEW_USER
+from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.resource_dir.users_data import (
+    NEW_USER,
+)
 
 
 @pytest.mark.adding_users
