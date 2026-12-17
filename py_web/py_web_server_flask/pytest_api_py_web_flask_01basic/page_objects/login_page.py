@@ -4,7 +4,9 @@ from playwright.sync_api import Page
 class LoginPage:
     def __init__(self, page: Page):
         self.page = page
-        self.login_button = "button[type='submit']"
+        self.login_button = "#loginButton"
+        self.input_name_text_field = "#username"
+        self.input_password_text_field = "#password"
 
     def goto(self):
         self.page.goto("http://127.0.0.1:5000/")

@@ -1,10 +1,13 @@
 import pytest
-from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.resource_dir import \
-    resourse_data
-from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.resource_dir.requests import \
-    get_page_data
-from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.service_data.pages_content import \
-    initial_users
+from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.resource_dir import (
+    resourse_data,
+)
+from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.resource_dir.requests import (
+    get_page_data,
+)
+from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.service_data.pages_content import (
+    initial_users,
+)
 
 
 @pytest.fixture(scope="class")
