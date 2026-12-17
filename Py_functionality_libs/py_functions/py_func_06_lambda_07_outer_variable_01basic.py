@@ -20,7 +20,6 @@ def main():
     for x in range(5):
         square_list.append(lambda: x**2)
         square_list2.append(lambda i=x: i**2)
-    print(square_list[2]())
     logger.info(f"result of outer lambda is {square_list[2]()}")
     logger.info(f"result of inner value in lambda is {square_list2[2]()}")
 
