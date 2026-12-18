@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 
 
 # Define a pytest fixture to set up Playwright and browser instance
-@pytest.fixture(scope="function")
+@pytest.fixture(scope="session")
 def browser():
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
