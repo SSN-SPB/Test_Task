@@ -7,10 +7,10 @@ logger = logging.getLogger(__name__)
 
 
 def return_roman(n, my_dict):
-    keys = [k for k, v in my_dict.items() if v < n]
-    print(keys)
-    logger.info(keys)
-    return keys[-1]
+    keys = [k for k, v in my_dict.items() if v <= n]
+    # print(keys)
+    logger.info(f"keys: {keys}")
+    return keys
 
 
 class RomanNumerals:
@@ -33,15 +33,45 @@ class RomanNumerals:
     @staticmethod
     def to_roman(val: int) -> str:
         result = ""
-        return ""
+        while val > 0:
+            current_checking = return_roman(val, RomanNumerals.romanMap)[-1]
+            if val == RomanNumerals.romanMap[current_checking]:
+                result += current_checking
+                return result
+            else:
+                result += current_checking
+            val -= RomanNumerals.romanMap[current_checking]
+        return "Result is not found. Please check the input value."
 
     @staticmethod
     def from_roman(roman_num: str) -> int:
-        return 0
+        result = 0
+        x = 1
+        while x < len(roman_num):
+            couple = roman_num[x - 1] + roman_num[x]
+            if couple in RomanNumerals.romanMap.keys():
+                result = result + RomanNumerals.romanMap[couple]
+                x += 2
+            else:
+                result = result + RomanNumerals.romanMap[roman_num[x - 1]]
+                x += 1
+        return result
 
 
 def main():
-    logger.info(f"Selected: {return_roman(8, RomanNumerals.romanMap)}")
+    logger.info(f" final: {RomanNumerals.to_roman(9)}")
+    assert RomanNumerals.to_roman(9) == "IX"
+    assert RomanNumerals.to_roman(10) == "X"
+    assert RomanNumerals.to_roman(11) == "XI"
+    assert RomanNumerals.to_roman(13) == "XIII"
+    assert RomanNumerals.to_roman(14) == "XIV"
+    assert RomanNumerals.to_roman(15) == "XV"
+    assert RomanNumerals.to_roman(16) == "XVI"
+    assert RomanNumerals.to_roman(18) == "XVIII"
+    assert RomanNumerals.to_roman(19) == "XIX"
+    assert RomanNumerals.to_roman(39) == "XXXIX"
+    assert RomanNumerals.to_roman(1000) == "M"
+    assert RomanNumerals.from_roman("XXXIX") == 39
 
 
 if __name__ == "__main__":
