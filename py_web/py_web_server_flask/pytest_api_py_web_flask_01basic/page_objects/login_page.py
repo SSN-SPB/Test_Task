@@ -1,5 +1,7 @@
 from playwright.sync_api import Page
 
+from ..service_data.ui_test_data import URL_DATA
+
 
 class LoginPage:
     def __init__(self, page: Page):
@@ -9,7 +11,7 @@ class LoginPage:
         self.input_password_text_field = "#password"
 
     def goto(self):
-        self.page.goto("http://127.0.0.1:5000/")
+        self.page.goto(URL_DATA["UI_LOGON_PAGE"])
 
     def get_login_button_text(self):
         text = self.page.locator(self.login_button).inner_text()

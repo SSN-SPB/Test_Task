@@ -1,9 +1,8 @@
 # https://www.codewars.com/kata/5254ca2719453dcc0b00027d/train/python
 # passes
 
-from itertools import permutations as intertools_permutations
-
 import logging
+from itertools import permutations as intertools_permutations
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(message)s")
 logger = logging.getLogger(__name__)

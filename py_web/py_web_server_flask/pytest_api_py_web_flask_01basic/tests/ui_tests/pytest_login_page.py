@@ -1,11 +1,11 @@
 import logging
 import time
 
-from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.page_objects.login_page import (
-    LoginPage,
-)
 from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.page_objects.data_page import (
     DataPage,
+)
+from py_web.py_web_server_flask.pytest_api_py_web_flask_01basic.page_objects.login_page import (
+    LoginPage,
 )
 
 logger = logging.getLogger(__name__)
@@ -36,7 +36,6 @@ def test_navigate_to_user_page(page):
     page_content.page.fill(page_content.input_name_text_field, "Admin")
     page_content.page.fill(page_content.input_password_text_field, "Pass123!")
     page_content.page.click(page_content.login_button)
-    time.sleep(7)
 
     assert data_content.page.is_visible(
         data_content.input_first_name_text_field
