@@ -2,14 +2,14 @@
 
 import logging
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s - %(lineno)d - %(message)s"
+)
 logger = logging.getLogger(__name__)
 
 
 def return_roman(n, my_dict):
-    keys = [k for k, v in my_dict.items() if v <= n]
-    logger.info(f"keys: {keys}")
-    return keys
+    return [k for k, v in my_dict.items() if v <= n]
 
 
 class RomanNumerals:
@@ -40,7 +40,6 @@ class RomanNumerals:
             else:
                 result += current_checking
             val -= RomanNumerals.romanMap[current_checking]
-        return "Result is not found. Please check the input value."
 
     @staticmethod
     def from_roman(roman_num: str) -> int:
@@ -50,12 +49,22 @@ class RomanNumerals:
         x = 1
         while x < len(roman_num):
             couple = roman_num[x - 1] + roman_num[x]
+            # Checking if the couple is in the romanMap keys,
+            # if yes then add the value to result and increment x by 2
             if couple in RomanNumerals.romanMap.keys():
                 result = result + RomanNumerals.romanMap[couple]
                 x += 2
             else:
+                # Checking if the couple is not in the romanMap keys,
+                # add the value of first character of couple to
+                # result and increment x by 1 to check
+                # the next couple in the next iteration
                 result = result + RomanNumerals.romanMap[roman_num[x - 1]]
                 x += 1
+                # Checking if x is equal to the length of the roman_num,
+                # if yes it means that last single character  is reached
+                # and it the value should be take from dict and is added
+                # to result
                 if x == len(roman_num):
                     result = result + RomanNumerals.romanMap[roman_num[x - 1]]
         return result
