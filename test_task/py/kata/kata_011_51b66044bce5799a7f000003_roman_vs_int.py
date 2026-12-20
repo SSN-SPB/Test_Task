@@ -46,9 +46,9 @@ class RomanNumerals:
         if len(roman_num) == 1:
             return RomanNumerals.romanMap[roman_num[0]]
         result = 0
-        x = 1
-        while x < len(roman_num):
-            couple = roman_num[x - 1] + roman_num[x]
+        x = 0
+        while x < len(roman_num) - 1:
+            couple = roman_num[x] + roman_num[x + 1]
             # Checking if the couple is in the romanMap keys,
             # if yes then add the value to result and increment x by 2
             if couple in RomanNumerals.romanMap.keys():
@@ -59,14 +59,13 @@ class RomanNumerals:
                 # add the value of first character of couple to
                 # result and increment x by 1 to check
                 # the next couple in the next iteration
-                result = result + RomanNumerals.romanMap[roman_num[x - 1]]
+                result = result + RomanNumerals.romanMap[roman_num[x]]
                 x += 1
-                # Checking if x is equal to the length of the roman_num,
-                # if yes it means that last single character  is reached
-                # and it the value should be take from dict and is added
-                # to result
-                if x == len(roman_num):
-                    result = result + RomanNumerals.romanMap[roman_num[x - 1]]
+                # Checking if increased x corresponds to the last
+                # element of string add value of the next element
+                # taken from dict
+                if x == len(roman_num) - 1:
+                    result = result + RomanNumerals.romanMap[roman_num[x]]
         return result
 
 
