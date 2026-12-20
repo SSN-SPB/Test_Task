@@ -55,6 +55,8 @@ class RomanNumerals:
             else:
                 result = result + RomanNumerals.romanMap[roman_num[x - 1]]
                 x += 1
+                if x == len(roman_num):
+                    result = result + RomanNumerals.romanMap[roman_num[x-1]]
         return result
 
 
@@ -73,6 +75,7 @@ def main():
     assert RomanNumerals.to_roman(1000) == "M"
     assert RomanNumerals.from_roman("XXXIX") == 39
     assert RomanNumerals.from_roman("XXI") == 21
+    assert RomanNumerals.from_roman("I") == 1
 
 
 if __name__ == "__main__":
