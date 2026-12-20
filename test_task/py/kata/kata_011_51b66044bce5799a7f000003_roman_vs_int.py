@@ -72,6 +72,7 @@ def main():
     assert RomanNumerals.to_roman(39) == "XXXIX"
     assert RomanNumerals.to_roman(1000) == "M"
     assert RomanNumerals.from_roman("XXXIX") == 39
+    assert RomanNumerals.from_roman("XXI") == 21
 
 
 if __name__ == "__main__":
