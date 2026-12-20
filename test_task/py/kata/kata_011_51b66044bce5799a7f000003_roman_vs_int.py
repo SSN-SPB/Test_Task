@@ -8,7 +8,6 @@ logger = logging.getLogger(__name__)
 
 def return_roman(n, my_dict):
     keys = [k for k, v in my_dict.items() if v <= n]
-    # print(keys)
     logger.info(f"keys: {keys}")
     return keys
 
@@ -45,6 +44,8 @@ class RomanNumerals:
 
     @staticmethod
     def from_roman(roman_num: str) -> int:
+        if len(roman_num) == 1:
+            return RomanNumerals.romanMap[roman_num[0]]
         result = 0
         x = 1
         while x < len(roman_num):
@@ -56,7 +57,7 @@ class RomanNumerals:
                 result = result + RomanNumerals.romanMap[roman_num[x - 1]]
                 x += 1
                 if x == len(roman_num):
-                    result = result + RomanNumerals.romanMap[roman_num[x-1]]
+                    result = result + RomanNumerals.romanMap[roman_num[x - 1]]
         return result
 
 
@@ -80,5 +81,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
