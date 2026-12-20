@@ -33,13 +33,13 @@ class RomanNumerals:
     def to_roman(val: int) -> str:
         result = ""
         while val > 0:
+            # Get the largest roman numeral that is less than or equal to val
             current_checking = return_roman(val, RomanNumerals.romanMap)[-1]
-            if val == RomanNumerals.romanMap[current_checking]:
-                result += current_checking
-                return result
-            else:
-                result += current_checking
+            # Add the roman numeral to the result
+            result += current_checking
+            # Decrease the value of val by the value of the roman numeral
             val -= RomanNumerals.romanMap[current_checking]
+        return result
 
     @staticmethod
     def from_roman(roman_num: str) -> int:
