@@ -8,7 +8,7 @@ logger = logging.getLogger(__name__)
 TEST_DATA_GET_LIST = [
     (5, [0, 1, 2, 3, 4]),
     (1, [0]),
-    (3, [0, 1, 2]),
+    (-5, []),
 ]
 
 
