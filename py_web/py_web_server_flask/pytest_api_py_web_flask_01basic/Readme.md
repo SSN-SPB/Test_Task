@@ -15,6 +15,8 @@ pytest --log-cli-level=DEBUG
 pytest --log-cli-level=INFO     # hides DEBUG
 pytest --log-cli-level=WARNING  # hides DEBUG, INFO
 pytest --log-cli-level=ERROR    # hides DEBUG, INFO, WARNING
+# for headless=False, run as follow:
+pytest --log-cli-level=INFO --headless=False
 ```
 in the root directory
 

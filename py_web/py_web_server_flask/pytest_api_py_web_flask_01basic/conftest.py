@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 import requests
+from _pytest.config import Parser
 
 from logger.logger import Logger
 
@@ -65,3 +66,17 @@ def flask_server():
 def test_logger():
     logger = Logger(name="Flask API Tests")
     return logger
+
+
+def pytest_addoption(parser: Parser):
+    parser.addoption(
+        "--headless",
+        action="store",
+        default="True",
+        help="Run browser in headless mode: True or False",
+    )
+
+
+@pytest.fixture(scope="session")
+def headless(request):
+    return request.config.getoption("--headless").lower() == "true"
