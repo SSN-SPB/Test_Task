@@ -15,6 +15,7 @@ TEST_DATA = [
 
 
 @pytest.mark.parametrize("input_string, modified_string", TEST_DATA)
-def test_modified_string(input_string, modified_string):
+def test_modified_string(input_string, modified_string, code_of_test):
+    logger.info(f"code of test is: {code_of_test}")
     logger.info(pig_it(input_string))
     assert pig_it(input_string) == modified_string
