@@ -27,3 +27,16 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# best practice
+#     lst = text.split()
+#     return ' '.join( [word[1:] + word[:1] + 'ay' if word.isalpha() else word for word in lst])
+#     or
+#     return " ".join(x[1:] + x[0] + "ay" if x.isalnum() else x for x in text.split())
+
+# clever practice via re
+# import re
+#
+# def pig_it(text):
+#     return re.sub(r'([a-z])([a-z]*)', r'\2\1ay', text, flags=re.I)
