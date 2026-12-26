@@ -7,7 +7,7 @@ board = [[0, 0, 1],
 
 
 def is_solved(board):
-    v0, v1, v2, d1 = [], [], [], [],
+    v0, v1, v2, d1 = [], [], [], []
     d2 = [board[2][0], board[1][1], board[0][2]]
     not_completed_indicator = False
     for x in range(0,len(board)):
