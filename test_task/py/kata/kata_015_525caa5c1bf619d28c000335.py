@@ -1,9 +1,7 @@
 # https://www.codewars.com/kata/525caa5c1bf619d28c000335/train/python
 
 
-board = [[0, 0, 1],
-         [0, 1, 2],
-         [1, 1, 0]]
+board = [[0, 0, 1], [0, 1, 2], [1, 1, 0]]
 
 
 def is_solved(board):
@@ -11,13 +9,12 @@ def is_solved(board):
     h = [[], [], []]
     d1, d2 = [], []
     not_completed_indicator = False
-    for x in range(0,len(board)):
-        for y in range(0,len(board[x])):
-            if board[x][y] == 0:
-                not_completed_indicator = True
-
+    for x in range(0, len(board)):
+        for y in range(0, len(board[x])):
             v[y].append(board[x][y])
             h[x].append(board[x][y])
+            if board[x][y] == 0:
+                not_completed_indicator = True
             if x == y:
                 d1.append(board[x][y])
             if x + y == 2:
@@ -26,12 +23,8 @@ def is_solved(board):
     for w in (h[0], h[1], h[2], v[0], v[1], v[2], d1, d2):
         if len(set(w)) == 1 and list(set(w))[0] != 0:
             return list(set(w))[0]
-        elif len(set(w)) == 1 and list(set(w))[0] == 0:
-            not_completed_indicator = True
 
     return -1 if not_completed_indicator else 0
-
-
 
 
 def main():
