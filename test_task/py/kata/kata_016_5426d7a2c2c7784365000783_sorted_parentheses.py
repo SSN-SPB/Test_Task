@@ -32,15 +32,12 @@ def combine_string_from_list(tested_list: list) -> list:
 
 
 def balanced_parens(n):
-    tested_pair = "()"
-    multiplied = tested_pair * n
-    print(multiplied)
-    combinations = list(set(permutations(multiplied)))
+    combinations = validate_parentheses(list(permutations("()" * n)))
     print(f"combinations - {combinations}")
-    new_list = list(set(combine_string_from_list(combinations)))
+    # new_list = list(set(combine_string_from_list(combinations)))
+    new_list = combine_string_from_list(combinations)
     print(f"new_list - {new_list}")
-    validate_parentheses(new_list)
-    return validate_parentheses(new_list)
+    return new_list
 
 
 def main():
