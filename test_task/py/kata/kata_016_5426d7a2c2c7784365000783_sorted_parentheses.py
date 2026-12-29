@@ -2,18 +2,16 @@
 
 from itertools import permutations
 
-
 def validate_parentheses(list_with_parentheses: list) -> list:
     result_list = []
     for x in list_with_parentheses:
-        print(f"tested string: {x}")
         indicator = True
         count_a, count_b = 0, 0
         for element in x:
             if element == "(":
-                count_a += 1
+                count_a +=1
             else:
-                count_b += 1
+                count_b +=1
             if count_b > count_a:
                 indicator = False
                 break
@@ -21,27 +19,28 @@ def validate_parentheses(list_with_parentheses: list) -> list:
             result_list.append(x)
     return result_list
 
-
-def combine_string_from_list(tested_list: list) -> list:
-    result_list = []
-    for x in tested_list:
-        iterim = "".join(x)
-        if iterim not in result_list:
-            result_list.append(iterim)
-    return result_list
+# def combine_string_from_list(tested_list: list) -> list:
+#     result_list = []
+#     for x in tested_list:
+#         iterim = "".join(x)
+#         if iterim not in result_list:
+#             result_list.append(iterim)
+#     return result_list
 
 
 def balanced_parens(n):
     combinations = validate_parentheses(list(permutations("()" * n)))
     print(f"combinations - {combinations}")
-    # new_list = list(set(combine_string_from_list(combinations)))
-    new_list = combine_string_from_list(combinations)
-    print(f"new_list - {new_list}")
-    return new_list
+    # new_list = combine_string_from_list(combinations)
+    print(f"result: {[''.join(x) for x in combinations]}")
+    return ["".join(x) for x in combinations]
 
 
 def main():
-    print(balanced_parens(2))
+    print(balanced_parens(5))
+    t = permutations(")(" * 2)
+    for item in t:
+        print(item)
 
 
 if __name__ == "__main__":
