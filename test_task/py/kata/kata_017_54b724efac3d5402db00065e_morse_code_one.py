@@ -1,4 +1,4 @@
-# https://www.codewars.com/kata/5426d7a2c2c7784365000783/train/python
+# https://www.codewars.com/kata/54b724efac3d5402db00065e/train/python
 
 # from preloaded import MORSE_CODE
 CODE_MORSE = {"": " "}
