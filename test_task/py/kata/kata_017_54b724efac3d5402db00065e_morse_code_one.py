@@ -91,10 +91,11 @@ def decode_morse(morse_code):
     #     for x in morse_code.split(' '):
     #         result += MORSE_CODE2[x]
     #     return result.replace("  "," ").strip(" ")
-    return "".join([MORSE_CODE2[x] for x in morse_code.split(' ')]).replace(
-        "  ", " ").strip(" ")
-
-
+    return (
+        "".join([MORSE_CODE2[x] for x in morse_code.split(" ")])
+        .replace("  ", " ")
+        .strip(" ")
+    )
 
 
 def main():
